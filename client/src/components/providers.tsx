@@ -5,6 +5,7 @@ import { SmartWalletsProvider } from "@privy-io/react-auth/smart-wallets";
 import { ThemeProvider } from "./theme-provider";
 import { TooltipProvider } from "./ui/tooltip";
 import { Toaster } from "./ui/sonner";
+import { aeneid } from "@/lib/chains";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -16,6 +17,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
           theme: "dark",
           accentColor: "#8b5cf6",
         },
+        defaultChain: aeneid,
+        supportedChains: [aeneid],
         embeddedWallets: {
           ethereum: { createOnLogin: "all-users" },
         },
